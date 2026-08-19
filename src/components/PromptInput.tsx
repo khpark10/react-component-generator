@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import {
+  isPromptWithinLimit,
+  MAX_PROMPT_LENGTH,
+} from '../utils/prompt';
 
 interface PromptInputProps {
   onGenerate: (prompt: string) => void;
@@ -19,13 +23,13 @@ export function PromptInput({ onGenerate, isLoading }: PromptInputProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (prompt.trim() && !isLoading) {
+    if (prompt.trim() && isPromptWithinLimit(prompt) && !isLoading) {
       onGenerate(prompt.trim());
     }
   };
 
   const handleExampleClick = (example: string) => {
-    setPrompt(example);
+    setPrompt(example.slice(0, MAX_PROMPT_LENGTH));
   };
 
   return (
@@ -37,10 +41,13 @@ export function PromptInput({ onGenerate, isLoading }: PromptInputProps) {
       <form onSubmit={handleSubmit} className="prompt-form">
         <textarea
           value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
           placeholder="예: 고객 목록 테이블 위에 들어갈 검색 필터 바를 만들어줘. 상태, 담당자, 날짜 범위 필터가 필요해."
           className="prompt-textarea"
           rows={3}
+          maxLength={MAX_PROMPT_LENGTH}
+          onChange={(e) =>
+            setPrompt(e.target.value.slice(0, MAX_PROMPT_LENGTH))
+          }
           onKeyDown={(e) => {
             if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
               handleSubmit(e);
@@ -50,7 +57,7 @@ export function PromptInput({ onGenerate, isLoading }: PromptInputProps) {
         <button
           type="submit"
           className="btn-generate"
-          disabled={!prompt.trim() || isLoading}
+          disabled={!prompt.trim() || !isPromptWithinLimit(prompt) || isLoading}
         >
           {isLoading ? (
             <span className="loading-spinner">생성 중...</span>

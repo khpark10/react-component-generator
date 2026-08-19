@@ -30,6 +30,12 @@
       "sourceType": "github",
       "skillPath": "deep-interview/SKILL.md",
       "computedHash": "fe5e3cfd594b395a3306d10448aca850fc5bdc25022e6150022306b3d9f95502"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "93f53fd1c0352d3d7ec17b8f73d7351bf76f4821e55d123c9d2abc2c53ba48e4"
     }
   }
 }
