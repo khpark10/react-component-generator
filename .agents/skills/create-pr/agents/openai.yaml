@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create PR"
+  short_description: "Delegate GitHub PR creation"
+  default_prompt: "Use $create-pr to create a GitHub pull request for the current changes."
